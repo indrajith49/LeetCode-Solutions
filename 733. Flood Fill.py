@@ -38,7 +38,7 @@ class Solution:
         
         def dfs(r, c):
             # ========== RECURSION BASE CASE (STOP RULE) ==========
-            if r < 0 or r >= rows or c < 0 or c >= cols or image[r][c] != original:
+            if r < 0 or r >= rows or c < 0 or c >= cols or image[r][c] != original_color:
                 return  # stop! no more work for this cell
 
             # ========== NORMAL WORK: if we did NOT stop, paint cell ==========
