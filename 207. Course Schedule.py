@@ -13,25 +13,22 @@ class Solution:
 
         # Step 2: Create the visited array
         # 0 = unvisited, 1 = visiting, 2 = visited
-        visited = [0] * numCourses
+        visited = [0]* numCourses
 
         # Step 3: The DFS function
         def dfs(crs):
             # Base case 1: If we find a cycle (state 1)
-            if visited[crs] == 1:
-                return False
+            if visited[crs] == 1: return False
 
             # Base case 2: If we already checked this course and it's safe (state 2)
-            if visited[crs] == 2:
-                return True
+            if visited[crs] == 2: return True
 
             # Mark the current course as "Visiting"
             visited[crs] = 1
 
             # Check all the prerequisites for this course
             for pre in preMap[crs]:
-                if not dfs(pre):  # If any prerequisite creates a cycle...
-                    return False  # ...then this course also creates a cycle.
+                if not dfs(pre):  return False  # ...then this course also creates a cycle.
 
             # If we finished checking all prerequisites without finding a cycle:
             visited[crs] = 2  # Mark as "Visited" (Safe)
